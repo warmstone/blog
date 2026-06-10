@@ -25,6 +25,7 @@ Thumbs.db
 
 # velite
 .velite/
+public/search-index.json
 
 # superpowers
 .superpowers/

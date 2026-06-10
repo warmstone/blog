@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "velite build && next dev --turbopack",
-    "build": "velite build && next build",
+    "build": "velite build && tsx scripts/build-search.ts && next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "fuse.js": "^7.4.2",
     "next": "^16.2.9",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.7",
@@ -24,6 +25,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.3.0",
+    "tsx": "^4.22.4",
     "typescript": "^5.7.0"
   }
 }
