@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getArticle, getPitfall, getAllPosts, getRelatedPosts, getAdjacentPosts } from "@/lib/content";
 import { renderMdx, extractToc, type TocItem } from "@/lib/mdx";
+import { getCanonicalUrl } from "@/lib/seo";
 import { MdxRenderer } from "@/components/mdx/MdxRenderer";
 import { TagPill } from "@/components/ui/TagPill";
 import { CodeBlock } from "@/components/mdx/CodeBlock";
@@ -24,16 +25,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = article ?? pitfall;
   if (!post) return { title: "Not found" };
 
+  const description =
+    "description" in post
+      ? post.description
+      : "tldr" in post
+        ? (post.tldr ?? "")
+        : "";
+
   return {
     title: post.title,
-    description: "description" in post ? post.description : post.tldr ?? "",
+    description,
+    alternates: {
+      canonical: `/posts/${slug}`,
+    },
     openGraph: {
       title: post.title,
-      description:
-        "description" in post ? post.description : post.tldr ?? "",
+      description,
       type: "article",
       publishedTime: post.date,
       modifiedTime: "updated" in post ? post.updated : undefined,
+      tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
     },
   };
 }
@@ -76,6 +92,31 @@ function TocSidebar({ items }: { items: TocItem[] }) {
         ))}
       </ul>
     </nav>
+  );
+}
+
+function PostJsonLd({ post, url }: { post: { title: string; date: string; tags: string[]; description?: string; tldr?: string; updated?: string }; url: string }) {
+  const description =
+    "description" in post && post.description
+      ? post.description
+      : "tldr" in post
+        ? (post.tldr ?? "")
+        : "";
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description,
+    datePublished: post.date,
+    dateModified: "updated" in post ? post.updated : post.date,
+    author: { "@type": "Person", name: "warmstone" },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
   );
 }
 
@@ -152,6 +193,8 @@ export default async function PostPage({ params }: Props) {
               ))}
             </div>
           </header>
+
+          <PostJsonLd post={post} url={getCanonicalUrl(`/posts/${slug}`)} />
 
           <MdxRenderer content={content} />
 

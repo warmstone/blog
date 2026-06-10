@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProject, getAllProjects } from "@/lib/content";
+import { getCanonicalUrl } from "@/lib/seo";
 import { renderMdx } from "@/lib/mdx";
 import { MdxRenderer } from "@/components/mdx/MdxRenderer";
 import Link from "next/link";
@@ -20,7 +21,39 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${slug}`,
+    },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      type: "article",
+      publishedTime: project.date,
+      modifiedTime: project.updated,
+      tags: project.tags,
+    },
   };
+}
+
+function ProjectJsonLd({ project }: { project: { title: string; description: string; date: string; stack: string[]; links: { github?: string; demo?: string } } }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: project.title,
+    description: project.description,
+    dateCreated: project.date,
+    programmingLanguage: project.stack,
+    codeRepository: project.links.github,
+    url: project.links.demo,
+    author: { "@type": "Person", name: "warmstone" },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
 }
 
 const statusLabel: Record<string, string> = {
@@ -104,6 +137,8 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
         </header>
+
+        <ProjectJsonLd project={project} />
 
         <MdxRenderer content={content} />
       </article>
