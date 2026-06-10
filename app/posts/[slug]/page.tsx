@@ -58,7 +58,7 @@ function TocSidebar({ items }: { items: TocItem[] }) {
 
   return (
     <nav className="font-mono text-xs" aria-label="Table of Contents">
-      <h2 className="mb-3 text-text-subtle">## TOC</h2>
+      <h2 className="mb-3 text-text-muted">TOC</h2>
       <ul className="space-y-1">
         {items.map((item) => (
           <li
@@ -93,8 +93,8 @@ export default async function PostPage({ params }: Props) {
   const toc = extractToc(collection, slug);
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <div className="flex gap-8">
+    <main className="mx-auto max-w-5xl px-6 py-16">
+      <div className="flex gap-12">
         {/* TOC */}
         <aside className="hidden w-48 shrink-0 lg:block">
           <div className="sticky top-8">
@@ -105,7 +105,7 @@ export default async function PostPage({ params }: Props) {
         {/* Content */}
         <article className="min-w-0 flex-1 max-w-[720px]">
           <header className="mb-8">
-            <div className="flex items-center gap-2 font-mono text-xs text-text-muted">
+            <div className="flex items-center gap-2 text-[13px] text-text-muted">
               <time dateTime={post.date}>{post.date}</time>
               {postMeta && <span>· {postMeta.readingTime} min read</span>}
               {isPitfall && (
@@ -113,12 +113,12 @@ export default async function PostPage({ params }: Props) {
               )}
             </div>
 
-            <h1 className="mt-2 font-mono text-2xl font-bold text-text-primary">
+            <h1 className="mt-3 text-[32px] font-bold leading-tight text-text-primary">
               {post.title}
             </h1>
 
             {isPitfall && (
-              <div className="mt-4 space-y-1 font-mono text-sm">
+              <div className="mt-5 space-y-1 rounded-lg border border-white/[0.06] bg-bg-surface p-4 text-sm">
                 <p className="text-text-muted">
                   Scenario:{" "}
                   <span className="text-text-body">{pitfall.scenario}</span>
@@ -154,10 +154,10 @@ export default async function PostPage({ params }: Props) {
 
           <MdxRenderer content={content} />
 
-          <footer className="mt-12 border-t border-bg-muted pt-6">
+          <footer className="mt-12 border-t border-white/[0.06] pt-6">
             <Link
               href="/"
-              className="font-mono text-sm text-accent-link hover:underline"
+              className="text-sm font-medium text-accent-link underline-offset-3 hover:text-text-primary"
             >
               ← cd ..
             </Link>

@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 export default function SearchPage() {
   return (
     <Suspense fallback={
-      <main className="mx-auto max-w-6xl px-6 py-12">
-        <h1 className="font-mono text-2xl font-bold text-text-primary">
-          $ grep -r &quot;...&quot; ./
+      <main className="mx-auto max-w-5xl px-6 py-16">
+        <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+          Search
         </h1>
-        <div className="mt-6 h-12 w-full max-w-xl animate-pulse border border-bg-muted bg-bg-surface" />
-        <p className="mt-4 font-mono text-sm text-text-muted">Loading search...</p>
+        <div className="mt-6 h-12 w-full max-w-xl animate-pulse rounded-lg border border-white/[0.06] bg-bg-surface" />
+        <p className="mt-4 text-sm text-text-muted">Loading search...</p>
       </main>
     }>
       <SearchContent />

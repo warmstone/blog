@@ -31,18 +31,18 @@ export default async function TagPage({ params }: Props) {
   if (!tag || posts.length === 0) notFound();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
+    <main className="mx-auto max-w-5xl px-6 py-16">
       <div className="mb-8">
         <Link
           href="/tags"
-          className="font-mono text-sm text-accent-link hover:underline"
+          className="text-sm font-medium text-accent-link underline-offset-3 hover:text-text-primary"
         >
           ← cd ../tags
         </Link>
       </div>
 
-      <h1 className="font-mono text-2xl font-bold text-text-primary">
-        $ grep #{tag} ./posts/
+      <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+        #{tag}
       </h1>
       <p className="mt-2 text-text-muted">
         {posts.length} post{posts.length > 1 ? "s" : ""} tagged with &quot;{tag}&quot;

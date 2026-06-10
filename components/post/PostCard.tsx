@@ -4,8 +4,8 @@ import type { PostListItem } from "@/lib/content";
 
 export function PostCard({ post }: { post: PostListItem }) {
   return (
-    <article className="border-b border-bg-muted py-6">
-      <div className="flex items-center gap-2 font-mono text-xs text-text-muted">
+    <article className="rounded-xl px-4 py-7 transition-[background-color,box-shadow] duration-150 hover:bg-bg-surface hover:shadow-[0_12px_36px_rgba(0,0,0,0.18)] sm:px-5">
+      <div className="flex items-center gap-2 text-[13px] text-text-muted">
         <time dateTime={post.date}>{post.date}</time>
         <span>·</span>
         <span>{post.readingTime} min read</span>
@@ -17,8 +17,8 @@ export function PostCard({ post }: { post: PostListItem }) {
         )}
       </div>
 
-      <h2 className="mt-1 font-mono text-lg font-semibold text-accent-link">
-        <Link href={post.url} className="hover:underline">
+      <h2 className="mt-2 text-lg font-semibold leading-snug text-text-primary">
+        <Link href={post.url} className="hover:text-accent-link hover:no-underline">
           {post.title}
         </Link>
       </h2>
@@ -28,7 +28,7 @@ export function PostCard({ post }: { post: PostListItem }) {
       </p>
 
       {post.tldr && (
-        <p className="mt-1 font-mono text-xs text-accent-success">
+        <p className="mt-2 font-mono text-xs text-accent-success">
           TL;DR: {post.tldr}
         </p>
       )}

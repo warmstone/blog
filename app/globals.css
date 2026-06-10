@@ -2,25 +2,27 @@
 
 @theme {
   /* Background */
-  --color-bg-primary: #0d1117;
-  --color-bg-surface: #161b22;
-  --color-bg-muted: #21262d;
+  --color-bg-primary: #191919;
+  --color-bg-surface: #232323;
+  --color-bg-elevated: #2a2a2a;
+  --color-bg-muted: #2f2f2f;
 
   /* Text */
-  --color-text-primary: #f0f6fc;
-  --color-text-body: #c9d1d9;
-  --color-text-muted: #8b949e;
-  --color-text-subtle: #6e7681;
+  --color-text-primary: #f0ece6;
+  --color-text-body: #c4bfb6;
+  --color-text-muted: #8a857c;
+  --color-text-subtle: #756f66;
 
   /* Accent */
-  --color-accent-link: #58a6ff;
-  --color-accent-success: #7ee787;
-  --color-accent-warning: #f0883e;
-  --color-accent-special: #a78bfa;
+  --color-accent-link: #5b8def;
+  --color-accent-success: #5aab7a;
+  --color-accent-warning: #e9b143;
+  --color-accent-special: #8b7ec8;
+  --color-accent-danger: #c75a5a;
 
   /* Font */
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
-  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
 }
 
 /*
@@ -44,11 +46,9 @@ code[class*="language-"] {
   font-family: var(--font-mono);
 }
 
-/* Headings, nav use monospace */
-h1, h2, h3, h4, h5, h6,
-nav,
-.mono {
-  font-family: var(--font-mono);
+/* Headings use the reading font; monospace is opt-in via Tailwind font-mono. */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
 }
 
 /* Focus visible */
@@ -83,21 +83,19 @@ a:hover {
 }
 
 .prose-custom h2 {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
   margin-bottom: 1rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--color-text-primary);
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--color-bg-muted);
 }
 
 .prose-custom h3 {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--color-text-primary);
 }
@@ -105,14 +103,14 @@ a:hover {
 .prose-custom h4 {
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-text-primary);
 }
 
 .prose-custom p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .prose-custom ul,
@@ -145,8 +143,8 @@ a:hover {
 .prose-custom blockquote {
   margin: 1.5rem 0;
   padding: 0.75rem 1rem;
-  border-left: 3px solid var(--color-accent-warning);
-  background: var(--color-bg-surface);
+  border-left: 2px solid var(--color-bg-muted);
+  background: transparent;
   font-style: italic;
   color: var(--color-text-muted);
 }
@@ -158,7 +156,7 @@ a:hover {
 .prose-custom a {
   color: var(--color-accent-link);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 .prose-custom a:hover {
@@ -170,7 +168,7 @@ a:hover {
   padding: 1rem;
   background: var(--color-bg-surface);
   border: 1px solid var(--color-bg-muted);
-  border-radius: 0;
+  border-radius: 6px;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.85rem;

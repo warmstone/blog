@@ -44,22 +44,22 @@ export default async function ProjectPage({ params }: Props) {
   const content = await renderMdx("projects", slug);
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
+    <main className="mx-auto max-w-5xl px-6 py-16">
       <Link
         href="/projects"
-        className="font-mono text-sm text-accent-link hover:underline"
+        className="text-sm font-medium text-accent-link underline-offset-3 hover:text-text-primary"
       >
         ← cd ../projects
       </Link>
 
       <article className="mt-8 max-w-[720px]">
         <header className="mb-8">
-          <h1 className="font-mono text-2xl font-bold text-text-primary">
+          <h1 className="text-[32px] font-bold leading-tight text-text-primary">
             {project.title}
           </h1>
           <p className="mt-2 text-text-muted">{project.description}</p>
 
-          <div className="mt-4 flex items-center gap-4 font-mono text-sm">
+          <div className="mt-4 flex items-center gap-4 text-sm">
             <span className={statusColor[project.status]}>
               {statusLabel[project.status]}
             </span>
@@ -70,11 +70,11 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </div>
 
-          <div className="mt-4 flex gap-4 font-mono text-sm">
+          <div className="mt-4 flex gap-4 text-sm font-medium">
             {project.links.github && (
               <a
                 href={project.links.github}
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} GitHub repository`}
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.links.demo && (
               <a
                 href={project.links.demo}
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} live demo`}
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.links.article && (
               <a
                 href={project.links.article}
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
                 aria-label={`Article about ${project.title}`}
               >
                 → Article

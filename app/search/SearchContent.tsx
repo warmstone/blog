@@ -98,9 +98,9 @@ export function SearchContent() {
   ).sort();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="font-mono text-2xl font-bold text-text-primary">
-        $ grep -r &quot;{query || "..."}&quot; ./
+    <main className="mx-auto max-w-5xl px-6 py-16">
+      <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+        Search
       </h1>
 
       {/* Search input */}
@@ -110,7 +110,7 @@ export function SearchContent() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search posts, pitfalls, projects..."
-          className="w-full max-w-xl border border-bg-muted bg-bg-surface px-4 py-3 font-mono text-sm text-text-primary placeholder:text-text-subtle focus:border-accent-link focus:outline-none"
+          className="w-full max-w-xl rounded-lg border border-white/[0.06] bg-bg-surface px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:border-accent-link focus:outline-none"
           autoFocus
         />
       </div>
@@ -121,10 +121,10 @@ export function SearchContent() {
           <button
             key={type}
             onClick={() => setTypeFilter(type)}
-            className={`border px-3 py-1 font-mono text-xs transition-colors ${
+            className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors duration-150 ${
               typeFilter === type
-                ? "border-accent-link bg-accent-link/20 text-accent-link"
-                : "border-bg-muted text-text-muted hover:text-text-body"
+                ? "border-accent-link/30 bg-accent-link/15 text-accent-link"
+                : "border-white/5 bg-bg-muted text-text-muted hover:bg-bg-elevated hover:text-text-body"
             }`}
           >
             {type || "all"}
@@ -136,7 +136,7 @@ export function SearchContent() {
       <div className="mt-8">
         {results.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="font-mono text-text-muted">
+            <p className="text-text-muted">
               {docs.length === 0
                 ? "Loading index..."
                 : query.trim()
@@ -145,7 +145,7 @@ export function SearchContent() {
             </p>
             {!query.trim() && allTags.length > 0 && (
               <div className="mt-4">
-                <p className="mb-2 text-xs text-text-subtle">
+                <p className="mb-2 text-xs text-text-muted">
                   Popular tags:
                 </p>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -153,7 +153,7 @@ export function SearchContent() {
                     <button
                       key={tag}
                       onClick={() => setQuery(tag)}
-                      className="font-mono text-xs text-accent-link hover:underline"
+                      className="font-mono text-xs text-accent-link underline-offset-3 hover:text-text-primary"
                     >
                       {tag}
                     </button>
@@ -164,26 +164,26 @@ export function SearchContent() {
           </div>
         ) : (
           <>
-            <p className="mb-4 font-mono text-xs text-text-subtle">
+            <p className="mb-4 text-xs text-text-muted">
               {results.length} result{results.length !== 1 ? "s" : ""}
             </p>
             <div className="space-y-4">
               {results.map(({ item }) => (
                 <article
                   key={item.url}
-                  className="border-b border-bg-muted pb-4"
+                  className="rounded-xl px-4 py-5 transition-colors duration-150 hover:bg-bg-surface"
                 >
-                  <div className="flex items-center gap-2 font-mono text-xs text-text-muted">
+                  <div className="flex items-center gap-2 text-xs text-text-muted">
                     <span className={typeColor[item.type]}>
                       {typeLabel[item.type]}
                     </span>
                     <span>·</span>
                     <time>{item.date}</time>
                   </div>
-                  <h2 className="mt-1 font-mono text-base font-semibold">
+                  <h2 className="mt-1 text-base font-semibold">
                     <Link
                       href={item.url}
-                      className="text-accent-link hover:underline"
+                      className="text-text-primary hover:text-accent-link hover:no-underline"
                     >
                       {item.title}
                     </Link>

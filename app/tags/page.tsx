@@ -11,9 +11,9 @@ export default function TagsPage() {
   const tags = getAllTags();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="font-mono text-2xl font-bold text-text-primary">
-        $ ls -R tags/
+    <main className="mx-auto max-w-5xl px-6 py-16">
+      <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+        Tags
       </h1>
       <p className="mt-2 text-text-muted">
         {tags.length} tags across all posts

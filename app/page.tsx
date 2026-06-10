@@ -9,28 +9,28 @@ export default function HomePage() {
   const tags = getAllTags();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <div className="flex flex-col gap-8 lg:flex-row">
+    <main className="mx-auto max-w-5xl px-6 py-16">
+      <div className="flex flex-col gap-12 lg:flex-row">
         {/* Main content */}
         <div className="flex-1">
           {/* Personal intro */}
-          <section className="mb-10">
-            <h1 className="font-mono text-2xl font-bold text-text-primary">
-              $ whoami
+          <section className="mb-12">
+            <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+              Full-Stack 开发者，专注于 Web 性能和系统编程。
             </h1>
-            <p className="mt-3 max-w-lg text-text-body">
-              Full-Stack 开发者，专注于 Web 性能和系统编程。这里记录技术思考、踩坑经历和项目实践。
+            <p className="mt-4 max-w-2xl text-text-body">
+              偶尔写点 Golang 和 Rust。这里记录技术思考、踩坑经历和项目实践。
             </p>
-            <div className="mt-4 flex gap-4 font-mono text-sm text-text-muted">
+            <div className="mt-5 flex gap-4 text-sm font-medium text-text-muted">
               <Link
                 href="/about"
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
               >
                 → About
               </Link>
               <Link
                 href="/projects"
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
               >
                 → Projects
               </Link>
@@ -39,13 +39,13 @@ export default function HomePage() {
 
           {/* Post list */}
           <section>
-            <div className="mb-6 font-mono text-xs text-text-subtle">
+            <div className="mb-4 font-mono text-[13px] text-text-subtle">
               $ ls -lt ./posts/ | head -{posts.length}
             </div>
             {posts.length === 0 ? (
-              <p className="font-mono text-sm text-text-muted">
-                No posts yet.
-              </p>
+                <p className="text-sm text-text-muted">
+                  No posts yet.
+                </p>
             ) : (
               posts.map((post) => (
                 <PostCard key={post.slug} post={post} />
@@ -58,7 +58,7 @@ export default function HomePage() {
         <aside className="w-full shrink-0 lg:w-64">
           {/* Tags */}
           <section>
-            <h2 className="font-mono text-xs text-text-subtle">$ ls tags/</h2>
+            <h2 className="text-[13px] font-medium text-text-muted">标签</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {tags.slice(0, 15).map(({ tag, count }) => (
                 <TagPill key={tag} tag={tag} count={count} />
@@ -67,7 +67,7 @@ export default function HomePage() {
             {tags.length > 15 && (
               <Link
                 href="/tags"
-                className="mt-2 inline-block font-mono text-xs text-accent-link hover:underline"
+                className="mt-3 inline-block text-xs font-medium text-accent-link underline-offset-3 hover:text-text-primary"
               >
                 View all tags →
               </Link>
@@ -77,15 +77,15 @@ export default function HomePage() {
           {/* Featured projects */}
           {featuredProjects.length > 0 && (
             <section className="mt-8">
-              <h2 className="font-mono text-xs text-text-subtle">
-                $ cat featured-projects
+              <h2 className="text-[13px] font-medium text-text-muted">
+                精选项目
               </h2>
               <ul className="mt-3 space-y-2">
                 {featuredProjects.map((project) => (
                   <li key={project.slug}>
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="font-mono text-sm text-accent-link hover:underline"
+                      className="text-sm font-medium text-text-primary underline-offset-3 hover:text-accent-link"
                     >
                       ▸ {project.title}
                     </Link>

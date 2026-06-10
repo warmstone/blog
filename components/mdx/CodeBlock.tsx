@@ -27,9 +27,9 @@ export function CodeBlock({
   }, [raw, children]);
 
   return (
-    <figure className="group relative my-6 border border-bg-muted bg-bg-surface">
+    <figure className="group relative my-6 overflow-hidden rounded-md border border-white/[0.06] bg-bg-surface">
       {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-bg-muted px-4 py-2 font-mono text-xs text-text-muted">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-bg-elevated/60 px-4 py-2 font-mono text-xs text-text-muted">
         <span>
           {lang && <span className="text-accent-link">{lang}</span>}
           {filename && (
@@ -38,7 +38,7 @@ export function CodeBlock({
         </span>
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1 text-text-subtle transition-colors hover:text-text-body focus-visible:outline-2 focus-visible:outline-accent-link"
+          className="flex items-center gap-1 text-text-muted transition-colors duration-150 hover:text-text-body focus-visible:outline-2 focus-visible:outline-accent-link"
           aria-label={copied ? "Copied" : "Copy code"}
         >
           {copied ? "Copied" : "Copy"}

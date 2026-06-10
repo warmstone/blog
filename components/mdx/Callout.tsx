@@ -10,22 +10,22 @@ interface CalloutProps {
 const styles: Record<CalloutType, { border: string; bg: string; icon: string }> = {
   note: {
     border: "border-accent-link",
-    bg: "bg-accent-link/5",
+    bg: "bg-accent-link/[0.03]",
     icon: "ℹ",
   },
   tip: {
     border: "border-accent-success",
-    bg: "bg-accent-success/5",
+    bg: "bg-accent-success/[0.03]",
     icon: "✓",
   },
   warning: {
     border: "border-accent-warning",
-    bg: "bg-accent-warning/5",
+    bg: "bg-accent-warning/[0.03]",
     icon: "⚠",
   },
   danger: {
-    border: "border-red-500",
-    bg: "bg-red-500/5",
+    border: "border-accent-danger",
+    bg: "bg-accent-danger/[0.03]",
     icon: "✕",
   },
 };
@@ -35,11 +35,11 @@ export function Callout({ type = "note", children }: CalloutProps) {
 
   return (
     <aside
-      className={`my-6 border-l-4 ${s.border} ${s.bg} p-4`}
+      className={`my-6 rounded-md border-l-2 ${s.border} ${s.bg} p-4`}
       role={type === "danger" || type === "warning" ? "alert" : "note"}
     >
       <div className="flex gap-3">
-        <span className="font-mono text-sm" aria-hidden="true">
+        <span className="font-mono text-xs" aria-hidden="true">
           {s.icon}
         </span>
         <div className="min-w-0 text-sm">{children}</div>

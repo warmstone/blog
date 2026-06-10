@@ -24,9 +24,9 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="font-mono text-2xl font-bold text-text-primary">
-        $ ls -la ./projects/
+    <main className="mx-auto max-w-5xl px-6 py-16">
+      <h1 className="text-[28px] font-bold leading-tight text-text-primary">
+        Projects
       </h1>
       <p className="mt-2 text-text-muted">{projects.length} projects</p>
 
@@ -34,13 +34,13 @@ export default function ProjectsPage() {
         {projects.map((project) => (
           <article
             key={project.slug}
-            className="border border-bg-muted bg-bg-surface p-5"
+            className="rounded-xl border border-white/[0.06] bg-bg-surface p-5 transition-[background-color,box-shadow] duration-150 hover:bg-bg-elevated hover:shadow-[0_12px_36px_rgba(0,0,0,0.18)]"
           >
             <div className="flex items-start justify-between">
-              <h2 className="font-mono text-base font-semibold text-accent-link">
+              <h2 className="text-base font-semibold text-text-primary">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="hover:underline"
+                  className="hover:text-accent-link hover:no-underline"
                 >
                   {project.title}
                 </Link>
@@ -70,11 +70,11 @@ export default function ProjectsPage() {
               ))}
             </div>
 
-            <div className="mt-4 flex gap-4 font-mono text-xs">
+            <div className="mt-4 flex gap-4 text-xs font-medium">
               {project.links.github && (
                 <a
                   href={project.links.github}
-                  className="text-accent-link hover:underline"
+                  className="text-accent-link underline-offset-3 hover:text-text-primary"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.title} GitHub repository`}
@@ -85,7 +85,7 @@ export default function ProjectsPage() {
               {project.links.demo && (
                 <a
                   href={project.links.demo}
-                  className="text-accent-link hover:underline"
+                  className="text-accent-link underline-offset-3 hover:text-text-primary"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.title} live demo`}

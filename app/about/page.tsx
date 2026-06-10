@@ -8,15 +8,15 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="font-mono text-2xl font-bold text-text-primary">
-        $ man about
+    <main className="mx-auto max-w-3xl px-6 py-16">
+      <h1 className="text-[32px] font-bold leading-tight text-text-primary">
+        About
       </h1>
 
-      <div className="mt-8 space-y-8">
+      <div className="mt-10 space-y-9">
         {/* Intro */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">## NAME</h2>
+          <h2 className="text-sm font-medium text-text-muted">Name</h2>
           <p className="mt-2 text-lg font-semibold text-text-primary">
             Your Name
           </p>
@@ -25,7 +25,7 @@ export default function AboutPage() {
 
         {/* Description */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">## DESCRIPTION</h2>
+          <h2 className="text-sm font-medium text-text-muted">Description</h2>
           <p className="mt-2 text-text-body leading-relaxed">
             专注于 Web 性能优化和系统编程。相信好的工程师不仅要能写代码，更要能清楚地解释技术决策背后的权衡。
             这个博客是我思考、实验和复盘的空间。
@@ -34,34 +34,31 @@ export default function AboutPage() {
 
         {/* Skills */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">## SKILLS</h2>
-          <div className="mt-2 flex flex-wrap gap-2 font-mono text-sm">
-            <span className="text-accent-link">TypeScript</span>
-            <span className="text-text-muted">·</span>
-            <span className="text-accent-link">React</span>
-            <span className="text-text-muted">·</span>
-            <span className="text-accent-link">Next.js</span>
-            <span className="text-text-muted">·</span>
-            <span className="text-accent-link">Rust</span>
-            <span className="text-text-muted">·</span>
-            <span className="text-accent-link">Go</span>
-            <span className="text-text-muted">·</span>
-            <span className="text-accent-link">Python</span>
+          <h2 className="text-sm font-medium text-text-muted">Skills</h2>
+          <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
+            {["TypeScript", "React", "Next.js", "Rust", "Go", "Python"].map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-white/5 bg-bg-muted px-2.5 py-0.5 text-text-muted"
+              >
+                {skill}
+              </span>
+            ))}
           </div>
         </section>
 
         {/* Experience */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">## EXPERIENCE</h2>
+          <h2 className="text-sm font-medium text-text-muted">Experience</h2>
           <div className="mt-2 space-y-3">
             <div>
-              <p className="font-mono text-sm text-text-primary">
+              <p className="text-sm font-semibold text-text-primary">
                 Sr. Frontend Engineer @ SomeCompany
               </p>
               <p className="text-xs text-text-muted">2024 — Present</p>
             </div>
             <div>
-              <p className="font-mono text-sm text-text-primary">
+              <p className="text-sm font-semibold text-text-primary">
                 Full-Stack Developer @ AnotherCompany
               </p>
               <p className="text-xs text-text-muted">2021 — 2024</p>
@@ -71,13 +68,13 @@ export default function AboutPage() {
 
         {/* Links */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">## LINKS</h2>
-          <div className="mt-2 space-y-1 font-mono text-sm">
+          <h2 className="text-sm font-medium text-text-muted">Links</h2>
+          <div className="mt-2 space-y-1 text-sm">
             <p>
               GitHub:{" "}
               <a
                 href="https://github.com"
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -88,7 +85,7 @@ export default function AboutPage() {
               Email:{" "}
               <a
                 href="mailto:hi@example.com"
-                className="text-accent-link hover:underline"
+                className="text-accent-link underline-offset-3 hover:text-text-primary"
               >
                 hi@example.com
               </a>
@@ -98,19 +95,19 @@ export default function AboutPage() {
 
         {/* Selected posts */}
         <section>
-          <h2 className="font-mono text-sm text-text-subtle">
-            ## SELECTED POSTS
+          <h2 className="text-sm font-medium text-text-muted">
+            Selected posts
           </h2>
           <div className="mt-2 space-y-1">
             <Link
               href="/posts/hello-world"
-              className="block font-mono text-sm text-accent-link hover:underline"
+              className="block text-sm font-medium text-accent-link underline-offset-3 hover:text-text-primary"
             >
               → 博客上线：从零搭建程序员个人站点
             </Link>
             <Link
               href="/posts/docker-m1-crash"
-              className="block font-mono text-sm text-accent-link hover:underline"
+              className="block text-sm font-medium text-accent-link underline-offset-3 hover:text-text-primary"
             >
               → Docker Desktop 在 M1 Mac 上的诡异崩溃
             </Link>
