@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getArticle, getPitfall, getAllPosts } from "@/lib/content";
-import { renderMdx } from "@/lib/mdx";
+import { renderMdx, extractToc, type TocItem } from "@/lib/mdx";
 import { MdxRenderer } from "@/components/mdx/MdxRenderer";
 import { TagPill } from "@/components/ui/TagPill";
+import { CodeBlock } from "@/components/mdx/CodeBlock";
+import { Callout } from "@/components/mdx/Callout";
 import Link from "next/link";
 
 interface Props {
@@ -35,6 +37,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function MdxFigure(props: any) {
+  // rehype-pretty-code wraps code in <figure data-rehype-pretty-code-figure="">
+  // If so, render with CodeBlock, passing through the pre's props
+  if (props["data-rehype-pretty-code-figure"] !== undefined) {
+    const preChild = props.children?.props;
+    return <CodeBlock {...preChild} />;
+  }
+  return <figure {...props} />;
+}
+
+const mdxComponents = {
+  pre: CodeBlock,
+  figure: MdxFigure,
+  Callout,
+};
+
+function TocSidebar({ items }: { items: TocItem[] }) {
+  if (items.length === 0) return null;
+
+  return (
+    <nav className="font-mono text-xs" aria-label="Table of Contents">
+      <h2 className="mb-3 text-text-subtle">## TOC</h2>
+      <ul className="space-y-1">
+        {items.map((item) => (
+          <li
+            key={item.id}
+            style={{ paddingLeft: item.depth === 3 ? "1rem" : 0 }}
+          >
+            <a
+              href={`#${item.id}`}
+              className="text-text-muted hover:text-accent-link hover:no-underline"
+            >
+              {item.value}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const article = getArticle(slug);
@@ -45,17 +88,17 @@ export default async function PostPage({ params }: Props) {
 
   const isPitfall = !!pitfall;
   const postMeta = getAllPosts().find((p) => p.slug === slug);
-  const collection = isPitfall ? "pitfalls" : "articles";
-  const content = await renderMdx(collection, slug);
+  const collection = isPitfall ? "pitfalls" as const : "articles" as const;
+  const content = await renderMdx(collection, slug, mdxComponents);
+  const toc = extractToc(collection, slug);
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
       <div className="flex gap-8">
-        {/* TOC placeholder — Phase 3 */}
+        {/* TOC */}
         <aside className="hidden w-48 shrink-0 lg:block">
-          <div className="sticky top-8 font-mono text-xs text-text-subtle">
-            ## TOC
-            <p className="mt-2 text-text-muted">(coming soon)</p>
+          <div className="sticky top-8">
+            <TocSidebar items={toc} />
           </div>
         </aside>
 
@@ -92,15 +135,11 @@ export default async function PostPage({ params }: Props) {
                     {pitfall.solved ? "Solved" : "Unsolved"}
                   </span>
                 </p>
-                <p className="text-accent-success">
-                  TL;DR: {pitfall.tldr}
-                </p>
+                <p className="text-accent-success">TL;DR: {pitfall.tldr}</p>
                 {pitfall.rootCause && (
                   <p className="text-text-muted">
                     Root cause:{" "}
-                    <span className="text-text-body">
-                      {pitfall.rootCause}
-                    </span>
+                    <span className="text-text-body">{pitfall.rootCause}</span>
                   </p>
                 )}
               </div>

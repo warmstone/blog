@@ -10,16 +10,58 @@ featured: true
 
 ## 动机
 
-每个程序员都应该有一个自己的博客。不是 CSDN，不是掘金，而是完全受控的一个域名下、属于自己的内容空间。
+每个程序员都应该有一个自己的博客。不是 CSDN，不是掘金，而是完全受控的、属于自己的内容空间。
+
+<Callout type="tip">
+  开始写博客的最好时机是现在。不需要完美，先上线再迭代。
+</Callout>
 
 ## 技术选型
 
-选择了 Next.js App Router + Velite + Tailwind CSS 的组合：
+选择了 Next.js App Router + Velite + Tailwind CSS 的组合。
 
-- **Next.js** — 静态生成 + Vercel 部署，零运维
+### 核心依赖
+
+- **Next.js 16** — 静态生成 + Vercel 部署，零运维
 - **Velite** — Zod 校验 frontmatter，构建期输出类型安全数据
-- **Tailwind CSS** — 原子化样式，快速实现设计 token
+- **Tailwind CSS 4** — 原子化样式，快速实现设计 token
+
+### Velite Schema 示例
+
+```ts filename="velite.config.ts" {2,6-10}
+import { defineConfig, defineCollection, s } from "velite";
+
+const articles = defineCollection({
+  name: "Article",
+  pattern: "articles/**/*.mdx",
+  schema: s.object({
+    title: s.string(),
+    slug: s.string(),
+    description: s.string(),
+    date: s.string(),
+    tags: s.array(s.string()),
+    draft: s.boolean().default(false),
+  }),
+});
+
+export default defineConfig({
+  root: "content",
+  strict: true,
+  collections: { articles },
+});
+```
 
 ## 设计理念
 
 整体风格定位为**克制的工程师知识库**——保留终端和代码元素的气质，但把可读性放在第一位。
+
+<Callout type="warning">
+  暗黑主题需要注意代码块和正文的对比度。GitHub Dark 配色经过了大量阅读场景验证，是一个安全的起点。
+</Callout>
+
+## 后续计划
+
+1. 接入 Shiki 代码高亮
+2. 添加全文搜索
+3. 完善 SEO 和 RSS
+4. 部署到 Vercel
