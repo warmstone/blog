@@ -120,6 +120,47 @@ export function getAllTagParams(): { tag: string }[] {
   return getAllTags().map(({ tag }) => ({ tag: tagToSlug(tag) }));
 }
 
+// ─── Related & adjacent posts ─────────────────────────────────────
+
+/** Get related posts by shared tags, excluding self and drafts.
+ *  Sorted by shared tag count desc, then date desc. */
+export function getRelatedPosts(slug: string, limit = 3): PostListItem[] {
+  const all = getAllPosts();
+  const current = all.find((p) => p.slug === slug);
+  if (!current || current.tags.length === 0) return [];
+
+  const scored = all
+    .filter((p) => p.slug !== slug)
+    .map((p) => ({
+      post: p,
+      shared: p.tags.filter((t) => current.tags.includes(t)).length,
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort(
+      (a, b) =>
+        b.shared - a.shared ||
+        new Date(b.post.date).getTime() - new Date(a.post.date).getTime(),
+    );
+
+  return scored.slice(0, limit).map(({ post }) => post);
+}
+
+/** Get newer and older posts by date.
+ *  In a date-desc list, newer is the item above (later date), older is the item below (earlier date). */
+export function getAdjacentPosts(slug: string): {
+  newer: PostListItem | null;
+  older: PostListItem | null;
+} {
+  const all = getAllPosts(); // already sorted by date desc
+  const idx = all.findIndex((p) => p.slug === slug);
+  if (idx === -1) return { newer: null, older: null };
+
+  return {
+    newer: all[idx - 1] ?? null,
+    older: all[idx + 1] ?? null,
+  };
+}
+
 // ─── Queries — projects ───────────────────────────────────────────
 
 export function getFeaturedProjects(): Project[] {

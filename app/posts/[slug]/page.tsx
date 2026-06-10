@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getArticle, getPitfall, getAllPosts } from "@/lib/content";
+import { getArticle, getPitfall, getAllPosts, getRelatedPosts, getAdjacentPosts } from "@/lib/content";
 import { renderMdx, extractToc, type TocItem } from "@/lib/mdx";
 import { MdxRenderer } from "@/components/mdx/MdxRenderer";
 import { TagPill } from "@/components/ui/TagPill";
 import { CodeBlock } from "@/components/mdx/CodeBlock";
 import { Callout } from "@/components/mdx/Callout";
+import { PostFooter } from "@/components/post/PostFooter";
 import Link from "next/link";
 
 interface Props {
@@ -153,6 +154,12 @@ export default async function PostPage({ params }: Props) {
           </header>
 
           <MdxRenderer content={content} />
+
+          <PostFooter
+            related={getRelatedPosts(slug)}
+            newer={getAdjacentPosts(slug).newer}
+            older={getAdjacentPosts(slug).older}
+          />
 
           <footer className="mt-12 border-t border-white/[0.06] pt-6">
             <Link
