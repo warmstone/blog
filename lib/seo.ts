@@ -1,7 +1,9 @@
-/** Get the site base URL. Uses SITE_URL env var in production, falls back to localhost in dev. */
+/** Get the site base URL used by metadata, RSS, robots, and sitemap. */
 export function getSiteUrl(): string {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, "");
-  if (process.env.NODE_ENV === "production") return "https://blog.example.com";
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`.replace(/\/$/, "");
+  }
   return "http://localhost:3000";
 }
 

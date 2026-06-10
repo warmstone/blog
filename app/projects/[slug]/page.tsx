@@ -27,15 +27,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: project.title,
       description: project.description,
-      type: "article",
-      publishedTime: project.date,
-      modifiedTime: project.updated,
-      tags: project.tags,
+      type: "website",
+      url: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
     },
   };
 }
 
-function ProjectJsonLd({ project }: { project: { title: string; description: string; date: string; stack: string[]; links: { github?: string; demo?: string } } }) {
+function ProjectJsonLd({
+  project,
+  url,
+}: {
+  project: {
+    title: string;
+    description: string;
+    date: string;
+    stack: string[];
+    links: { github?: string; demo?: string };
+  };
+  url: string;
+}) {
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -44,7 +59,8 @@ function ProjectJsonLd({ project }: { project: { title: string; description: str
     dateCreated: project.date,
     programmingLanguage: project.stack,
     codeRepository: project.links.github,
-    url: project.links.demo,
+    url,
+    sameAs: project.links.demo,
     author: { "@type": "Person", name: "warmstone" },
   };
 
@@ -138,7 +154,10 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </header>
 
-        <ProjectJsonLd project={project} />
+        <ProjectJsonLd
+          project={project}
+          url={getCanonicalUrl(`/projects/${slug}`)}
+        />
 
         <MdxRenderer content={content} />
       </article>

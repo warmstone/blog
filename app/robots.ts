@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = process.env.SITE_URL ?? "https://blog.example.com";
+  const siteUrl = getSiteUrl();
 
   return {
     rules: {

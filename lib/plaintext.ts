@@ -49,8 +49,8 @@ export function extractPlainText(rawMdx: string, maxLength = 2000): string {
   // 2. Strip fenced code blocks
   text = text.replace(/```[\s\S]*?```/g, " ");
 
-  // 3. Strip inline code
-  text = text.replace(/`[^`]+`/g, " ");
+  // 3. Keep inline code text searchable while removing markdown backticks.
+  text = text.replace(/`([^`]+)`/g, "$1");
 
   // 4. Strip JSX opening/closing tags (preserves inner text)
   text = text.replace(/<\/?[A-Z][A-Za-z]*\b[^>]*>/g, " ");

@@ -95,7 +95,20 @@ function TocSidebar({ items }: { items: TocItem[] }) {
   );
 }
 
-function PostJsonLd({ post, url }: { post: { title: string; date: string; tags: string[]; description?: string; tldr?: string; updated?: string }; url: string }) {
+function PostJsonLd({
+  post,
+  url,
+}: {
+  post: {
+    title: string;
+    date: string;
+    tags: string[];
+    description?: string;
+    tldr?: string;
+    updated?: string;
+  };
+  url: string;
+}) {
   const description =
     "description" in post && post.description
       ? post.description
@@ -107,8 +120,11 @@ function PostJsonLd({ post, url }: { post: { title: string; date: string; tags: 
     "@type": "Article",
     headline: post.title,
     description,
+    url,
+    mainEntityOfPage: url,
     datePublished: post.date,
     dateModified: "updated" in post ? post.updated : post.date,
+    keywords: post.tags,
     author: { "@type": "Person", name: "warmstone" },
   };
 
