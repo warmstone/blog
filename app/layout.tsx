@@ -19,7 +19,7 @@ export default function RootLayout({
     <html lang="zh-CN" className="bg-bg-primary text-text-body">
       <body className="min-h-screen antialiased">
         <SiteHeader />
-        {children}
+        <div id="main-content">{children}</div>
       </body>
     </html>
   );
