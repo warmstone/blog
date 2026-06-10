@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tagToSlug } from "@/lib/tags";
 
 type ColorVariant = "blue" | "green" | "orange" | "purple";
 
@@ -34,7 +35,7 @@ export function TagPill({ tag, count, active }: TagPillProps) {
 
   return (
     <Link
-      href={`/tags/${encodeURIComponent(tag)}`}
+      href={`/tags/${tagToSlug(tag)}`}
       className={`inline-block rounded-full border px-2.5 py-0.5 font-mono text-xs transition-colors hover:no-underline ${
         active
           ? "bg-accent-link/20 text-accent-link border-accent-link"

@@ -1,19 +1,22 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getPostsByTag, getAllTags } from "@/lib/content";
+import { getPostsByTagSlug, getAllTags, getAllTagParams } from "@/lib/content";
 import { PostCard } from "@/components/post/PostCard";
 import Link from "next/link";
+import { resolveTagFromSlug } from "@/lib/tags";
 
 interface Props {
   params: Promise<{ tag: string }>;
 }
 
 export async function generateStaticParams() {
-  return getAllTags().map(({ tag }) => ({ tag }));
+  return getAllTagParams();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { tag } = await params;
+  const { tag: tagSlug } = await params;
+  const tag = resolveTagFromSlug(tagSlug, getAllTags().map((item) => item.tag));
+  if (!tag) return { title: "Tag not found" };
   return {
     title: `#${tag}`,
     description: `Posts tagged with ${tag}`,
@@ -21,10 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TagPage({ params }: Props) {
-  const { tag } = await params;
-  const posts = getPostsByTag(tag);
+  const { tag: tagSlug } = await params;
+  const tag = resolveTagFromSlug(tagSlug, getAllTags().map((item) => item.tag));
+  const posts = getPostsByTagSlug(tagSlug);
 
-  if (posts.length === 0) notFound();
+  if (!tag || posts.length === 0) notFound();
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">

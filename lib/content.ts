@@ -1,5 +1,7 @@
 import { articles, pitfalls, projects } from "../.velite";
 import type { Article, Pitfall, Project } from "../.velite";
+import { estimateReadingTime } from "./mdx";
+import { resolveTagFromSlug, tagToSlug } from "./tags";
 
 export type { Article, Pitfall, Project };
 
@@ -43,7 +45,7 @@ function toPostListItem(
     tags: item.tags,
     draft: item.draft,
     featured: ("featured" in item ? item.featured : false) ?? false,
-    readingTime: 1,
+    readingTime: estimateReadingTime(type === "article" ? "articles" : "pitfalls", item.slug),
   };
 
   if ("series" in item && item.series) base.series = item.series;
@@ -74,12 +76,12 @@ export function getAllPosts(): PostListItem[] {
 
 /** Get full article data by slug (includes MDX code) */
 export function getArticle(slug: string): Article | null {
-  return articles.find((a) => a.slug === slug) ?? null;
+  return articles.find((a) => a.slug === slug && !a.draft) ?? null;
 }
 
 /** Get full pitfall data by slug (includes MDX code) */
 export function getPitfall(slug: string): Pitfall | null {
-  return pitfalls.find((p) => p.slug === slug) ?? null;
+  return pitfalls.find((p) => p.slug === slug && !p.draft) ?? null;
 }
 
 /** Get a single post by slug */
@@ -96,6 +98,11 @@ export function getPostsByTag(tag: string): PostListItem[] {
   return getAllPosts().filter((p) => p.tags.includes(tag));
 }
 
+export function getPostsByTagSlug(tagSlug: string): PostListItem[] {
+  const tag = resolveTagFromSlug(tagSlug, getAllTags().map((item) => item.tag));
+  return tag ? getPostsByTag(tag) : [];
+}
+
 /** Get all tags with post counts */
 export function getAllTags(): { tag: string; count: number }[] {
   const tagMap = new Map<string, number>();
@@ -109,16 +116,20 @@ export function getAllTags(): { tag: string; count: number }[] {
     .sort((a, b) => b.count - a.count);
 }
 
+export function getAllTagParams(): { tag: string }[] {
+  return getAllTags().map(({ tag }) => ({ tag: tagToSlug(tag) }));
+}
+
 // ─── Queries — projects ───────────────────────────────────────────
 
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured);
+  return projects.filter((p) => !p.draft && p.featured);
 }
 
 export function getAllProjects(): Project[] {
-  return projects;
+  return projects.filter((p) => !p.draft);
 }
 
 export function getProject(slug: string): Project | null {
-  return projects.find((p) => p.slug === slug) ?? null;
+  return projects.find((p) => p.slug === slug && !p.draft) ?? null;
 }

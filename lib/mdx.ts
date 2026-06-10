@@ -25,10 +25,11 @@ export function readMdxSource(
   slug: string,
 ): string {
   const dir = path.join(contentRoot, collection);
-  const files = fs.readdirSync(dir);
-  for (const filename of files) {
-    if (!filename.endsWith(".mdx")) continue;
-    const filePath = path.join(dir, filename);
+  const files = findMdxFiles(dir);
+  const namedFile = files.find((filePath) => path.basename(filePath) === `${slug}.mdx`);
+  if (namedFile) return fs.readFileSync(namedFile, "utf-8");
+
+  for (const filePath of files) {
     const raw = fs.readFileSync(filePath, "utf-8");
     const slugMatch = raw.match(/^---\n([\s\S]*?)\n---/);
     if (slugMatch) {
@@ -40,6 +41,29 @@ export function readMdxSource(
     }
   }
   throw new Error(`MDX file not found for slug "${slug}" in ${collection}`);
+}
+
+function findMdxFiles(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) return findMdxFiles(entryPath);
+    return entry.isFile() && entry.name.endsWith(".mdx") ? [entryPath] : [];
+  });
+}
+
+export function estimateReadingTime(
+  collection: "articles" | "pitfalls",
+  slug: string,
+): number {
+  const raw = readMdxSource(collection, slug);
+  const bodyOnly = raw
+    .replace(/^---\n[\s\S]*?\n---\n?/, "")
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/<[^>]+>/g, " ");
+  const cjkChars = bodyOnly.match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+  const latinWords = bodyOnly.replace(/[\u4e00-\u9fff]/g, " ").match(/\b[\w-]+\b/g)?.length ?? 0;
+  const minutes = Math.ceil((cjkChars / 350) + (latinWords / 220));
+  return Math.max(1, minutes);
 }
 
 /** TOC item */

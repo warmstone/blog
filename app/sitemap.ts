@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/content";
 import { getAllProjects } from "@/lib/content";
 import { getAllTags } from "@/lib/content";
+import { tagToSlug } from "@/lib/tags";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.SITE_URL ?? "https://blog.example.com";
@@ -24,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const tagEntries: MetadataRoute.Sitemap = tags.map(({ tag }) => ({
-    url: `${siteUrl}/tags/${encodeURIComponent(tag)}`,
+    url: `${siteUrl}/tags/${tagToSlug(tag)}`,
     changeFrequency: "weekly",
     priority: 0.4,
   }));

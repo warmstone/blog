@@ -45,6 +45,7 @@ const projects = defineCollection({
     date: s.string(),
     updated: s.string().optional(),
     tags: s.array(s.string()),
+    draft: s.boolean().default(false),
     featured: s.boolean().default(false),
     status: s.union([
       s.literal("active"),

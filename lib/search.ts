@@ -47,6 +47,7 @@ export function buildSearchIndex(
   }
 
   for (const proj of projects) {
+    if (proj.draft) continue;
     docs.push({
       type: "project",
       title: proj.title,
