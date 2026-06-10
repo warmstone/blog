@@ -66,6 +66,46 @@ export function estimateReadingTime(
   return Math.max(1, minutes);
 }
 
+/** Extract plain text from raw MDX source for search indexing.
+ *  Strips frontmatter, code blocks, JSX tags, and Markdown syntax. */
+export function extractPlainText(rawMdx: string, maxLength = 2000): string {
+  let text = rawMdx;
+
+  // 1. Strip frontmatter (first --- to second ---)
+  text = text.replace(/^---\n[\s\S]*?\n---\n?/, "");
+
+  // 2. Strip fenced code blocks
+  text = text.replace(/```[\s\S]*?```/g, " ");
+
+  // 3. Strip inline code
+  text = text.replace(/`[^`]+`/g, " ");
+
+  // 4. Strip JSX opening/closing tags (preserves inner text)
+  text = text.replace(/<\/?[A-Z][A-Za-z]*\b[^>]*>/g, " ");
+
+  // 5. Strip HTML tags
+  text = text.replace(/<[^>]+>/g, " ");
+
+  // 6. Strip Markdown link syntax, keep text: [text](url) → text
+  text = text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+
+  // 7. Strip image syntax: ![alt](url) → alt
+  text = text.replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1");
+
+  // 8. Strip remaining Markdown formatting characters
+  text = text.replace(/[*_~#>|`]/g, " ");
+
+  // 9. Collapse whitespace
+  text = text.replace(/\s+/g, " ").trim();
+
+  // 10. Truncate
+  if (text.length > maxLength) {
+    text = text.slice(0, maxLength);
+  }
+
+  return text;
+}
+
 /** TOC item */
 export type TocItem = {
   depth: 2 | 3;

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { readMdxSource, extractPlainText } from "./mdx";
 import type { Article, Pitfall, Project } from "./content";
 
 type SearchDocument = {
@@ -29,7 +30,7 @@ export function buildSearchIndex(
       url: `/posts/${a.slug}`,
       tags: a.tags,
       date: a.date,
-      body: "", // body text extracted from MDX — skipped for now, search by metadata
+      body: extractPlainText(readMdxSource("articles", a.slug)),
     });
   }
 
@@ -42,7 +43,7 @@ export function buildSearchIndex(
       url: `/posts/${p.slug}`,
       tags: p.tags,
       date: p.date,
-      body: p.tldr ?? "",
+      body: extractPlainText(readMdxSource("pitfalls", p.slug)),
     });
   }
 
@@ -55,7 +56,10 @@ export function buildSearchIndex(
       url: `/projects/${proj.slug}`,
       tags: proj.tags,
       date: proj.date,
-      body: proj.stack.join(" "),
+      body:
+        extractPlainText(readMdxSource("projects", proj.slug)) +
+        " " +
+        proj.stack.join(" "),
     });
   }
 
