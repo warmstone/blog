@@ -1,0 +1,112 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getProject, getAllProjects } from "@/lib/content";
+import { renderMdx } from "@/lib/mdx";
+import { MdxRenderer } from "@/components/mdx/MdxRenderer";
+import Link from "next/link";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getAllProjects().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return { title: "Not found" };
+  return {
+    title: project.title,
+    description: project.description,
+  };
+}
+
+const statusLabel: Record<string, string> = {
+  active: "active",
+  archived: "archived",
+  experimental: "experimental",
+};
+
+const statusColor: Record<string, string> = {
+  active: "text-accent-success",
+  archived: "text-text-muted",
+  experimental: "text-accent-warning",
+};
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProject(slug);
+
+  if (!project) notFound();
+
+  const content = await renderMdx("projects", slug);
+
+  return (
+    <main className="mx-auto max-w-6xl px-6 py-12">
+      <Link
+        href="/projects"
+        className="font-mono text-sm text-accent-link hover:underline"
+      >
+        ← cd ../projects
+      </Link>
+
+      <article className="mt-8 max-w-[720px]">
+        <header className="mb-8">
+          <h1 className="font-mono text-2xl font-bold text-text-primary">
+            {project.title}
+          </h1>
+          <p className="mt-2 text-text-muted">{project.description}</p>
+
+          <div className="mt-4 flex items-center gap-4 font-mono text-sm">
+            <span className={statusColor[project.status]}>
+              {statusLabel[project.status]}
+            </span>
+            {project.stack.length > 0 && (
+              <span className="text-accent-success">
+                {project.stack.join(" · ")}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-4 flex gap-4 font-mono text-sm">
+            {project.links.github && (
+              <a
+                href={project.links.github}
+                className="text-accent-link hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} GitHub repository`}
+              >
+                → GitHub
+              </a>
+            )}
+            {project.links.demo && (
+              <a
+                href={project.links.demo}
+                className="text-accent-link hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live demo`}
+              >
+                → Demo
+              </a>
+            )}
+            {project.links.article && (
+              <a
+                href={project.links.article}
+                className="text-accent-link hover:underline"
+                aria-label={`Article about ${project.title}`}
+              >
+                → Article
+              </a>
+            )}
+          </div>
+        </header>
+
+        <MdxRenderer content={content} />
+      </article>
+    </main>
+  );
+}

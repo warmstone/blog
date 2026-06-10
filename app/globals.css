@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  /* Background */
+  --color-bg-primary: #0d1117;
+  --color-bg-surface: #161b22;
+  --color-bg-muted: #21262d;
+
+  /* Text */
+  --color-text-primary: #f0f6fc;
+  --color-text-body: #c9d1d9;
+  --color-text-muted: #8b949e;
+  --color-text-subtle: #6e7681;
+
+  /* Accent */
+  --color-accent-link: #58a6ff;
+  --color-accent-success: #7ee787;
+  --color-accent-warning: #f0883e;
+  --color-accent-special: #a78bfa;
+
+  /* Font */
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+}
+
+/*
+  Base styles
+*/
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Code blocks and inline code use monospace */
+code,
+pre,
+code[class*="language-"] {
+  font-family: var(--font-mono);
+}
+
+/* Headings, nav use monospace */
+h1, h2, h3, h4, h5, h6,
+nav,
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Focus visible */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-link);
+  outline-offset: 2px;
+}
+
+/* Links */
+a {
+  color: var(--color-accent-link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--color-accent-link);
+  color: var(--color-bg-primary);
+}
+
+/*
+  MDX prose styles
+*/
+
+.prose-custom {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+
+.prose-custom h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-bg-muted);
+}
+
+.prose-custom h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.prose-custom h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.prose-custom p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-custom ul,
+.prose-custom ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-custom li {
+  margin-bottom: 0.5rem;
+}
+
+.prose-custom ul > li {
+  list-style-type: disc;
+}
+
+.prose-custom ol > li {
+  list-style-type: decimal;
+}
+
+.prose-custom strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.prose-custom em {
+  font-style: italic;
+}
+
+.prose-custom blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent-warning);
+  background: var(--color-bg-surface);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.prose-custom blockquote p {
+  margin-bottom: 0;
+}
+
+.prose-custom a {
+  color: var(--color-accent-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-custom a:hover {
+  color: var(--color-text-primary);
+}
+
+.prose-custom pre {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-muted);
+  border-radius: 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.prose-custom code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.prose-custom :not(pre) > code {
+  padding: 0.15em 0.4em;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-bg-muted);
+  border-radius: 3px;
+  color: var(--color-text-body);
+}
+
+.prose-custom table {
+  width: 100%;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.prose-custom th {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-bg-muted);
+  background: var(--color-bg-surface);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.prose-custom td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-bg-muted);
+}
+
+.prose-custom img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}
+
+.prose-custom hr {
+  margin: 2rem 0;
+  border: none;
+  border-top: 1px solid var(--color-bg-muted);
+}

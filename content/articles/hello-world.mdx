@@ -1,0 +1,25 @@
+---
+title: "博客上线：从零搭建程序员个人站点"
+slug: hello-world
+description: "记录用 Next.js + Velite 搭建个人博客的过程与思考"
+date: "2026-06-10"
+tags: ["nextjs", "typescript", "blog"]
+draft: false
+featured: true
+---
+
+## 动机
+
+每个程序员都应该有一个自己的博客。不是 CSDN，不是掘金，而是完全受控的一个域名下、属于自己的内容空间。
+
+## 技术选型
+
+选择了 Next.js App Router + Velite + Tailwind CSS 的组合：
+
+- **Next.js** — 静态生成 + Vercel 部署，零运维
+- **Velite** — Zod 校验 frontmatter，构建期输出类型安全数据
+- **Tailwind CSS** — 原子化样式，快速实现设计 token
+
+## 设计理念
+
+整体风格定位为**克制的工程师知识库**——保留终端和代码元素的气质，但把可读性放在第一位。

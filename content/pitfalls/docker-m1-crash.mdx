@@ -1,0 +1,26 @@
+---
+title: "Docker Desktop 在 M1 Mac 上的诡异崩溃"
+slug: docker-m1-crash
+date: "2026-05-20"
+tags: ["docker", "macos", "apple-silicon"]
+draft: false
+scenario: "本地开发环境"
+solved: true
+tldr: "关闭 Docker Desktop 的 Use Rosetta 选项即可解决"
+rootCause: "Rosetta 2 转译与 Apple Silicon 原生二进制之间的兼容性问题"
+---
+
+## 现象
+
+Docker Desktop 在启动后约 30 秒自动崩溃，没有任何错误日志。重启 Mac、重装 Docker Desktop 均无效。
+
+## 排查过程
+
+1. 检查 `~/Library/Containers/com.docker.docker/Data/log/` 下的日志：无异常
+2. 运行 `docker info`：在崩溃前能正常返回
+3. 尝试 `softwareupdate --install-rosetta`：已是最新版本
+4. 最终发现是 Rosetta 模拟模式导致的兼容性问题
+
+## 解决方案
+
+在 Docker Desktop Settings → General 中，**取消勾选 Use Rosetta for x86/amd64 emulation on Apple Silicon**，然后重启 Docker。
