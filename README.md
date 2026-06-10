@@ -37,6 +37,23 @@ npm run start
 | `npm run start` | 启动生产构建后的 Next.js 服务 |
 | `npm run lint` | 运行 lint 脚本 |
 
+## 使用模板创建新内容
+
+项目提供了三类内容模板，位于 `templates/` 目录：
+
+```bash
+cp templates/article.mdx content/articles/my-post.mdx
+cp templates/pitfall.mdx content/pitfalls/my-pitfall.mdx
+cp templates/project.mdx content/projects/my-project.mdx
+```
+
+复制后修改 frontmatter 中的占位符（`TITLE_HERE`、`YYYY-MM-DD` 等），设置 `draft: false` 即可发布。
+
+模板中包含：
+- 所有必填 frontmatter 字段
+- 可选字段以注释形式存在，按需取消注释
+- 正文结构提示（Markdown 注释形式）
+
 ## 项目结构
 
 ```txt
