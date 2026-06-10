@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { readMdxSource, extractPlainText } from "./mdx";
+import { readMdxSource, extractPlainText } from "./plaintext";
 import type { Article, Pitfall, Project } from "./content";
 
 type SearchDocument = {
