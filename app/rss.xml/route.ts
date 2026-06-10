@@ -1,8 +1,9 @@
 import { getAllPosts } from "@/lib/content";
+import { getSiteUrl } from "@/lib/seo";
 
 export async function GET() {
   const posts = getAllPosts();
-  const siteUrl = process.env.SITE_URL ?? "https://blog.example.com";
+  const siteUrl = getSiteUrl();
 
   const items = posts
     .map(

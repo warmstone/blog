@@ -3,9 +3,10 @@ import { getAllPosts } from "@/lib/content";
 import { getAllProjects } from "@/lib/content";
 import { getAllTags } from "@/lib/content";
 import { tagToSlug } from "@/lib/tags";
+import { getSiteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.SITE_URL ?? "https://blog.example.com";
+  const siteUrl = getSiteUrl();
   const posts = getAllPosts();
   const projects = getAllProjects();
   const tags = getAllTags();
